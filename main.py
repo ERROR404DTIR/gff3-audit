@@ -32,10 +32,9 @@ def inspect(path):
         if count>1: issues.append(f"duplicate feature ID: {ident} ({count} occurrences)")
     for parent,line in parents:
         if parent not in ids: issues.append(f"line {line}: unresolved Parent ID {parent}")
-    return {"feature_count":len(features),"seqids":sorted(seqids),"type_counts":dict(Counter(f["type"] for f in features)),
-            "features":features,"directive_lines":directives,"issues":issues,"ok":not issues}
+    return {"feature_count":len(features),"seqids":sorted(seqids),"type_counts":dict(Counter(f["type"] for f in features)),"features":features,"directive_lines":directives,"issues":issues,"ok":not issues}
 def self_test():
-    sample="##gff-version 3\nchr1\\tsrc\\tgene\\t1\\t20\\t.\\t+\\t.\\tID=g1\nchr1\\tsrc\\tCDS\\t2\\t18\\t.\\t+\\t0\\tID=c1;Parent=g1\n"
+    sample="##gff-version 3\nchr1\tsrc\tgene\t1\t20\t.\t+\t.\tID=g1\nchr1\tsrc\tCDS\t2\t18\t.\t+\t0\tID=c1;Parent=g1\n"
     import tempfile
     with tempfile.NamedTemporaryFile(mode="w") as f:
         f.write(sample); f.flush(); r=inspect(f.name)
